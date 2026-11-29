@@ -3,236 +3,92 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Daniel Augusto Silva · Desenvolvedor de Software</title>
-  <meta name="description" content="Daniel Augusto Silva: desenvolvedor de software, estudante de Ciência da Computação na UNESP Bauru. Projetos, stack e contato.">
-  <meta property="og:title" content="Daniel Augusto Silva · Desenvolvedor de Software">
-  <meta property="og:description" content="Ciência da Computação @ UNESP · Stockflow em produção · busco estágio em desenvolvimento ou QA.">
+  <title>daniel augusto silva</title>
+  <meta name="description" content="Daniel Augusto Silva: desenvolvedor de software e estudante de Ciência da Computação na UNESP Bauru.">
+  <meta property="og:title" content="daniel augusto silva">
+  <meta property="og:description" content="Desenvolvedor de software · Ciência da Computação @ UNESP · Bauru, SP.">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://danidds07.github.io/foto.jpg">
   <link rel="canonical" href="https://danidds07.github.io/">
   <style>
-    :root {
-      --bg: #f7f6f2; --surface: #ffffff; --text: #1b2632; --muted: #5b6672;
-      --line: #e3e1da; --accent: #8a6a3f; --accent-soft: #f1e9dc; --chip: #eef1f4;
-    }
+    :root { --bg: #fafafa; --text: #444; --strong: #111; --muted: #888; --line: #444; }
     @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --bg: #12171d; --surface: #1a2129; --text: #e8ecef; --muted: #9aa6b2;
-        --line: #2a333d; --accent: #d6b27c; --accent-soft: #2b261d; --chip: #222b35;
-      }
-    }
-    :root[data-theme="dark"] {
-      --bg: #12171d; --surface: #1a2129; --text: #e8ecef; --muted: #9aa6b2;
-      --line: #2a333d; --accent: #d6b27c; --accent-soft: #2b261d; --chip: #222b35;
+      :root { --bg: #141414; --text: #c8c8c8; --strong: #f2f2f2; --muted: #8a8a8a; --line: #c8c8c8; }
     }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
     body {
       margin: 0; background: var(--bg); color: var(--text);
-      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+      font: 15px/27px Arial, Helvetica, sans-serif;
     }
-    a { color: var(--accent); text-underline-offset: 3px; }
-    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-    .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
-    header.top { display: flex; justify-content: flex-end; gap: 8px; padding: 16px 0 0; }
-    .toggle {
-      border: 1px solid var(--line); background: var(--surface); color: var(--text);
-      border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 14px; cursor: pointer;
+    main { max-width: 776px; margin: 0 auto; padding: 32px 16px 64px; }
+    header { display: flex; align-items: center; justify-content: space-between; height: 48px; margin-bottom: 40px; }
+    .name { color: var(--strong); font-weight: 700; text-decoration: none; }
+    nav { display: flex; align-items: center; gap: 14px; }
+    nav a, nav button { color: var(--text); display: inline-flex; }
+    nav a:hover, nav button:hover { color: var(--strong); }
+    nav svg { width: 16px; height: 16px; fill: currentColor; }
+    nav button {
+      background: none; border: 0; padding: 0; font: inherit; font-size: 13px; cursor: pointer;
     }
-    .hero { padding: 48px 0 32px; }
-    .hero h1 { font-size: clamp(32px, 6vw, 48px); line-height: 1.1; margin: 0 0 12px; letter-spacing: -0.02em; }
-    .hero .role { font-size: 18px; color: var(--muted); margin: 0 0 20px; }
-    .hero .pitch { font-size: 18px; max-width: 640px; margin: 0 0 24px; }
-    .links { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0; list-style: none; }
-    .links a {
-      display: inline-block; text-decoration: none; padding: 8px 14px; border-radius: 10px;
-      border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 15px;
+    figure { margin: 0 0 24px; }
+    figure img {
+      display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 40%;
+      filter: grayscale(1) contrast(1.05);
     }
-    .links a.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
-    section { padding: 28px 0; border-top: 1px solid var(--line); }
-    h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 18px; }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
-    .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
-    .stat b { display: block; font-size: 26px; line-height: 1.2; font-variant-numeric: tabular-nums; }
-    .stat span { color: var(--muted); font-size: 14px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px;
-      display: flex; flex-direction: column; gap: 8px;
-    }
-    .card h3 { margin: 0; font-size: 18px; }
-    .card .tag { font-size: 12px; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 10px; align-self: flex-start; }
-    .card p { margin: 0; color: var(--muted); font-size: 15px; }
-    .card .stack { font-size: 13px; color: var(--muted); }
-    .card .actions { margin-top: auto; display: flex; gap: 14px; font-size: 15px; padding-top: 6px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
-    .chips li { background: var(--chip); border-radius: 8px; padding: 4px 10px; font-size: 14px; }
-    footer { padding: 28px 0 40px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
-    [data-en] { display: none; }
-    html[lang="en"] [data-pt] { display: none; }
-    html[lang="en"] [data-en] { display: revert; }
-    @media (prefers-reduced-motion: no-preference) { .links a, .toggle { transition: border-color .15s, background .15s; } }
+    p { margin: 0 0 18px; }
+    a { color: var(--strong); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+    footer { margin-top: 40px; color: var(--muted); font-size: 13px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--strong); outline-offset: 3px; }
+    html[lang="en"] [data-pt], html[lang="pt-BR"] [data-en] { display: none; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="top">
-      <button class="toggle" id="lang" type="button" aria-label="Mudar idioma / Switch language">EN</button>
-      <button class="toggle" id="theme" type="button" aria-label="Alternar tema / Toggle theme">◐</button>
+  <main>
+    <header>
+      <a class="name" href="./">daniel augusto silva</a>
+      <nav aria-label="Links">
+        <a href="https://www.linkedin.com/in/daniel-augusto-silva/" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        </a>
+        <a href="https://github.com/danidds07" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3"/></svg>
+        </a>
+        <a href="mailto:daniel.augusto3451@gmail.com" aria-label="E-mail">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 2.4V18h18V6.4l-9 6.3-9-6.3zM4.7 6l7.3 5.1L19.3 6H4.7z"/></svg>
+        </a>
+        <button type="button" id="lang" aria-label="Switch to English"><span data-pt>en</span><span data-en>pt</span></button>
+      </nav>
     </header>
 
-    <main>
-      <div class="hero">
-        <h1>Daniel Augusto Silva</h1>
-        <p class="role">
-          <span data-pt>Desenvolvedor de Software · Ciência da Computação @ UNESP · Bauru, SP</span>
-          <span data-en>Software Developer · Computer Science @ UNESP · Bauru, Brazil</span>
-        </p>
-        <p class="pitch">
-          <span data-pt>Construí e mantenho em produção o Stockflow, um ERP com PDV usado todo dia por uma loja da família. Busco estágio em desenvolvimento ou QA.</span>
-          <span data-en>I built and maintain Stockflow, an ERP with point of sale used every day by a family store. I'm looking for a software development or QA internship.</span>
-        </p>
-        <ul class="links">
-          <li><a class="primary" href="https://www.linkedin.com/in/daniel-augusto-silva/">LinkedIn</a></li>
-          <li><a href="https://github.com/danidds07">GitHub</a></li>
-          <li><a href="mailto:daniel.augusto3451@gmail.com">E-mail</a></li>
-          <li><a href="https://github.com/dashqtech">Dashq Tech</a></li>
-        </ul>
-      </div>
+    <figure>
+      <img src="foto.jpg" width="460" height="460" alt="Daniel sorrindo, de óculos escuros, com a ponte Golden Gate ao fundo">
+    </figure>
 
-      <section aria-labelledby="h-numeros">
-        <h2 id="h-numeros"><span data-pt>Em números</span><span data-en>By the numbers</span></h2>
-        <div class="stats">
-          <div class="stat"><b>800+</b><span data-pt>itens no Stockflow</span><span data-en>items in Stockflow</span></div>
-          <div class="stat"><b>45</b><span data-pt>vendas por dia, no pico</span><span data-en>sales a day at peak</span></div>
-          <div class="stat"><b>562</b><span data-pt>testes automatizados</span><span data-en>automated tests</span></div>
-          <div class="stat"><b>1º</b><span data-pt>no Google para a Nubio Tech</span><span data-en>on Google for Nubio Tech</span></div>
-        </div>
-      </section>
+    <p data-pt>Sou desenvolvedor de software, estudante de Ciência da Computação na <a href="https://www.fc.unesp.br/">UNESP Bauru</a> e alguém que gosta de construir coisas que as pessoas usam de verdade, fique à vontade para falar comigo. Hoje mantenho o <a href="https://github.com/dashqtech/stockflow-pdv">Stockflow</a>, um ERP com PDV que roda todo dia na loja da minha família, com mais de 800 itens e 562 testes automatizados, e toco a <a href="https://github.com/dashqtech">Dashq Tech</a>, onde faço sistemas e sites para pequenos negócios, como o da <a href="https://nubiotech.com.br">Nubio Tech</a>. Programo principalmente em Python e C, e também em C++, Java e SQL.</p>
+    <p data-pt>Na faculdade fiz o <a href="https://github.com/dashqtech/carlao-jogo">Carlão</a>, um jogo em Java feito em grupo, resolvi problemas de <a href="https://github.com/danidds07/programacao-competitiva">programação competitiva</a> em C e C++ e escrevi o <a href="https://github.com/danidds07/protocolo-forja">F.O.R.J.A.</a>, o método que uso para fazer agentes de IA planejarem antes de codar. Em casa, uma <a href="https://github.com/danidds07/automacao-boletos-whatsapp">automação em Python</a> manda os boletos do e-mail direto para o WhatsApp. Também edito as aulas do <a href="https://www.youtube.com/channel/UCdGB4Q8V5Ugzwp0NiDNW4Yw">CODEQUEST</a>, um projeto de extensão que ensina programação de graça.</p>
+    <p data-pt>Estou procurando meu primeiro estágio em desenvolvimento de software. Sou de Bauru, falo português e inglês, e meu e-mail é <a href="mailto:daniel.augusto3451@gmail.com">daniel.augusto3451@gmail.com</a>.</p>
 
-      <section aria-labelledby="h-projetos">
-        <h2 id="h-projetos"><span data-pt>Projetos</span><span data-en>Projects</span></h2>
-        <div class="grid">
-          <article class="card">
-            <span class="tag"><span data-pt>Em produção</span><span data-en>In production</span></span>
-            <h3>Stockflow</h3>
-            <p data-pt>ERP e PDV para Windows: estoque, vendas, clientes e entrada de NF-e. Defini requisitos, banco PostgreSQL e arquitetura; conduzi a implementação com Claude Code e Codex.</p>
-            <p data-en>ERP and point of sale for Windows: stock, sales, customers and NF-e intake. I defined the requirements, the PostgreSQL database and the architecture, and led the implementation with Claude Code and Codex.</p>
-            <span class="stack">Next.js · Electron · Supabase/PostgreSQL · Playwright</span>
-            <div class="actions"><a href="https://github.com/dashqtech/stockflow-pdv"><span data-pt>Portfólio</span><span data-en>Portfolio</span></a></div>
-          </article>
-          <article class="card">
-            <span class="tag"><span data-pt>No ar</span><span data-en>Live</span></span>
-            <h3>Nubio Tech</h3>
-            <p data-pt>Site institucional em 1º no Google, com 100 em SEO no PageSpeed. Domínio, DNS, Cloudflare, SEO e GEO configurados por mim.</p>
-            <p data-en>Company website ranking first on Google with a 100 SEO score on PageSpeed. I set up the domain, DNS, Cloudflare, SEO and GEO.</p>
-            <span class="stack">React · Vite · Tailwind CSS · Cloudflare</span>
-            <div class="actions"><a href="https://nubiotech.com.br">nubiotech.com.br</a></div>
-          </article>
-          <article class="card">
-            <span class="tag"><span data-pt>POO · em grupo</span><span data-en>OOP · team project</span></span>
-            <h3>Carlão</h3>
-            <p data-pt>Jogo 2D de batalha por turnos: o Carlão anda pelo campus e desafia seis professores, cada um com golpes próprios. Feito em grupo de quatro.</p>
-            <p data-en>2D turn-based game: Carlão walks around the campus and challenges six professors, each with their own moves. Built by a team of four.</p>
-            <span class="stack">Java · Swing</span>
-            <div class="actions"><a href="https://github.com/dashqtech/carlao-jogo">GitHub</a></div>
-          </article>
-          <article class="card">
-            <span class="tag"><span data-pt>29 problemas</span><span data-en>29 problems</span></span>
-            <h3><span data-pt>Programação Competitiva</span><span data-en>Competitive Programming</span></h3>
-            <p data-pt>Soluções dos contests da UNESP com problemas do CSES, Codeforces e AtCoder: programação dinâmica, grafos e árvore geradora mínima.</p>
-            <p data-en>Solutions from the UNESP contests with problems from CSES, Codeforces and AtCoder: dynamic programming, graphs and minimum spanning trees.</p>
-            <span class="stack">C · C++</span>
-            <div class="actions"><a href="https://github.com/danidds07/programacao-competitiva">GitHub</a></div>
-          </article>
-          <article class="card">
-            <span class="tag"><span data-pt>Automação</span><span data-en>Automation</span></span>
-            <h3><span data-pt>Boletos no WhatsApp</span><span data-en>Bills to WhatsApp</span></h3>
-            <p data-pt>Busca as contas da casa no Gmail, organiza os PDFs por mês e envia cada um para o grupo do WhatsApp, de forma agendada e sem duplicar.</p>
-            <p data-en>Fetches household bills from Gmail, files the PDFs by month and posts each one to the WhatsApp group on a schedule, without duplicates.</p>
-            <span class="stack">Python · Selenium · IMAP</span>
-            <div class="actions"><a href="https://github.com/danidds07/automacao-boletos-whatsapp">GitHub</a></div>
-          </article>
-          <article class="card">
-            <span class="tag"><span data-pt>Método</span><span data-en>Playbook</span></span>
-            <h3><span data-pt>Protocolo F.O.R.J.A.</span><span data-en>F.O.R.J.A. protocol</span></h3>
-            <p data-pt>O método que uso para fazer agentes de IA planejarem antes de codar: design doc, modelo de ameaças STRIDE, SLOs e ADRs.</p>
-            <p data-en>The playbook I use to make AI agents plan before coding: design doc, STRIDE threat model, SLOs and ADRs.</p>
-            <span class="stack">Markdown · Claude Code</span>
-            <div class="actions"><a href="https://github.com/danidds07/protocolo-forja">GitHub</a></div>
-          </article>
-          <article class="card">
-            <span class="tag"><span data-pt>TCC · nota 9/10</span><span data-en>Final project · 9/10</span></span>
-            <h3>Trail Map</h3>
-            <p data-pt>Grava trilhas pelo GPS do celular e publica para outras pessoas refazerem. Liderei um time de 4; selecionado para o COTUCA.</p>
-            <p data-en>Records hiking trails with the phone's GPS and shares them so others can follow. I led a team of 4; selected for COTUCA.</p>
-            <span class="stack">JavaScript · Leaflet · Firebase</span>
-            <div class="actions"><a href="https://trilhasapp2024.firebaseapp.com/">Live</a><a href="https://github.com/danidds07/mapa-trilhas">GitHub</a></div>
-          </article>
-          <article class="card">
-            <span class="tag">POO · UNESP</span>
-            <h3><span data-pt>Sistema de Delivery</span><span data-en>Food Delivery System</span></h3>
-            <p data-pt>Pedidos de delivery com terminal e interface Swing sobre o mesmo banco SQLite; entregador atribuído automaticamente.</p>
-            <p data-en>Delivery orders with a CLI and a Swing GUI over the same SQLite database; drivers are assigned automatically.</p>
-            <span class="stack">Java · JDBC · SQLite · Swing</span>
-            <div class="actions"><a href="https://github.com/danidds07/sistema-delivery">GitHub</a></div>
-          </article>
-          <article class="card">
-            <span class="tag">Algoritmos 2 · UNESP</span>
-            <h3><span data-pt>Registros em C</span><span data-en>Records in C</span></h3>
-            <p data-pt>CRUD direto em arquivo binário, com alteração no lugar via fseek e exclusão lógica e física.</p>
-            <p data-en>CRUD straight on a binary file, with in-place updates via fseek and logical and physical deletion.</p>
-            <span class="stack">C</span>
-            <div class="actions"><a href="https://github.com/danidds07/c-gerenciamento-registros">GitHub</a></div>
-          </article>
-          <article class="card">
-            <span class="tag"><span data-pt>Extensão · UNESP</span><span data-en>Outreach · UNESP</span></span>
-            <h3>CODEQUEST</h3>
-            <p data-pt>Edito e reviso as videoaulas de um canal que ensina desenvolvimento de jogos em Godot de graça: 15 aulas e mais de 6 mil views orgânicas.</p>
-            <p data-en>I edit and review the lessons of a channel that teaches game development in Godot for free: 15 lessons and 6,000+ organic views.</p>
-            <span class="stack">Godot · DaVinci Resolve</span>
-          </article>
-        </div>
-      </section>
+    <p data-en>I'm a software developer, a Computer Science student at <a href="https://www.fc.unesp.br/">UNESP Bauru</a>, and someone who likes building things people actually use, feel free to reach out to me. I maintain <a href="https://github.com/dashqtech/stockflow-pdv">Stockflow</a>, an ERP with point of sale that runs every day at my family's store, with 800+ items and 562 automated tests, and I run <a href="https://github.com/dashqtech">Dashq Tech</a>, where I build systems and websites for small businesses, like <a href="https://nubiotech.com.br">Nubio Tech</a>'s. I mainly code in Python and C, and also in C++, Java and SQL.</p>
+    <p data-en>At university I built <a href="https://github.com/dashqtech/carlao-jogo">Carlão</a>, a Java game made with my team, solved <a href="https://github.com/danidds07/programacao-competitiva">competitive programming</a> problems in C and C++, and wrote <a href="https://github.com/danidds07/protocolo-forja">F.O.R.J.A.</a>, the playbook I use to make AI agents plan before they code. At home, a <a href="https://github.com/danidds07/automacao-boletos-whatsapp">Python automation</a> sends our bills from e-mail straight to WhatsApp. I also edit the lessons of <a href="https://www.youtube.com/channel/UCdGB4Q8V5Ugzwp0NiDNW4Yw">CODEQUEST</a>, an outreach project that teaches programming for free.</p>
+    <p data-en>I'm looking for my first software development internship. I'm based in Bauru, Brazil, I speak Portuguese and English, and my e-mail is <a href="mailto:daniel.augusto3451@gmail.com">daniel.augusto3451@gmail.com</a>.</p>
 
-      <section aria-labelledby="h-stack">
-        <h2 id="h-stack">Stack</h2>
-        <ul class="chips">
-          <li>Python</li><li>C</li><li>C++</li><li>Java</li><li>SQL</li><li>PostgreSQL</li>
-          <li>Git</li><li>Linux</li><li>Playwright</li><li>Vitest</li><li>GitHub Actions</li><li>Claude Code</li>
-        </ul>
-      </section>
-    </main>
-
-    <footer>
-      <span data-pt>Fique à vontade para me chamar:</span><span data-en>Feel free to reach out:</span>
-      <a href="mailto:daniel.augusto3451@gmail.com">daniel.augusto3451@gmail.com</a>
-    </footer>
-  </div>
-
+    <footer>© 2026 Daniel Augusto Silva</footer>
+  </main>
   <script>
     (function () {
-      var root = document.documentElement;
-      function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-      function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-      var langBtn = document.getElementById('lang');
-      var themeBtn = document.getElementById('theme');
-      function setLang(l) {
-        root.lang = l === 'en' ? 'en' : 'pt-BR';
-        langBtn.textContent = l === 'en' ? 'PT' : 'EN';
-        document.title = l === 'en' ? 'Daniel Augusto Silva · Software Developer' : 'Daniel Augusto Silva · Desenvolvedor de Software';
-        save('lang', l);
+      var root = document.documentElement, btn = document.getElementById('lang');
+      function set(l) {
+        root.lang = l;
+        btn.setAttribute('aria-label', l === 'en' ? 'Mudar para português' : 'Switch to English');
+        try { localStorage.setItem('lang', l); } catch (e) {}
       }
-      var stored = load('lang');
-      var initial = stored || ((navigator.language || '').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en');
-      setLang(initial);
-      langBtn.addEventListener('click', function () { setLang(root.lang === 'en' ? 'pt' : 'en'); });
-      var t = load('theme'); if (t) root.setAttribute('data-theme', t);
-      themeBtn.addEventListener('click', function () {
-        var dark = root.getAttribute('data-theme') === 'dark' ||
-          (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
-        var next = dark ? 'light' : 'dark';
-        root.setAttribute('data-theme', next); save('theme', next);
-      });
+      var saved = null;
+      try { saved = localStorage.getItem('lang'); } catch (e) {}
+      if (saved === 'en' || saved === 'pt-BR') set(saved);
+      else if (!/^pt/i.test(navigator.language || '')) set('en');
+      btn.addEventListener('click', function () { set(root.lang === 'en' ? 'pt-BR' : 'en'); });
     })();
   </script>
 </body>
