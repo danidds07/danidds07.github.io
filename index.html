@@ -87,7 +87,6 @@
       var saved = null;
       try { saved = localStorage.getItem('lang'); } catch (e) {}
       if (saved === 'en' || saved === 'pt-BR') set(saved);
-      else if (!/^pt/i.test(navigator.language || '')) set('en');
       btn.addEventListener('click', function () { set(root.lang === 'en' ? 'pt-BR' : 'en'); });
     })();
   </script>
